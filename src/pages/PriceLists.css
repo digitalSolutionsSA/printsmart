@@ -1,0 +1,164 @@
+.pricelists-page { padding-top: 0; }
+
+.pricelists-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 80px 40px;
+}
+
+.pl-intro {
+  color: rgba(255,255,255,0.55);
+  font-size: 1rem;
+  line-height: 1.7;
+  margin-bottom: 40px;
+  border-left: 3px solid var(--red);
+  padding-left: 16px;
+}
+.pl-intro a { color: var(--red); text-decoration: none; }
+.pl-intro a:hover { text-decoration: underline; }
+
+.pricelists-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-bottom: 48px;
+}
+
+.pricelist-card {
+  background: var(--black-card);
+  border: 1px solid rgba(255,255,255,0.06);
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: all 0.3s;
+  clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%);
+  position: relative;
+}
+
+.pricelist-card::after {
+  content: '';
+  position: absolute;
+  top: 0; right: 16px;
+  width: 0;
+  height: 0;
+  border-left: 16px solid transparent;
+  border-top: 16px solid var(--red);
+}
+
+.pricelist-card:hover {
+  border-color: rgba(204,0,0,0.3);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+}
+
+.pl-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.pl-icon { font-size: 2rem; }
+
+.pl-meta {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.pl-pages {
+  font-size: 0.75rem;
+  color: rgba(255,255,255,0.4);
+  letter-spacing: 1px;
+}
+
+.pl-type {
+  background: rgba(204,0,0,0.2);
+  color: var(--red);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  padding: 3px 8px;
+  border: 1px solid rgba(204,0,0,0.3);
+}
+
+.pricelist-card h3 {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--white);
+}
+
+.pricelist-card > p {
+  color: rgba(255,255,255,0.55);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  flex: 1;
+}
+
+.pl-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.pl-view {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid rgba(255,255,255,0.15);
+  color: rgba(255,255,255,0.6);
+  text-decoration: none;
+  transition: all 0.3s;
+  clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 6px, 100% 100%, 6px 100%, 0 calc(100% - 6px));
+  flex-shrink: 0;
+}
+
+.pl-view:hover {
+  border-color: var(--red);
+  color: var(--red);
+}
+
+.note-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  background: rgba(204,0,0,0.07);
+  border: 1px solid rgba(204,0,0,0.25);
+  border-left: 4px solid var(--red);
+  padding: 24px 28px;
+  border-radius: 2px;
+}
+
+.note-box svg { color: var(--red); flex-shrink: 0; margin-top: 2px; }
+
+.note-box h4 {
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.note-box p {
+  color: rgba(255,255,255,0.6);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.note-box a { color: var(--red); text-decoration: none; }
+.note-box a:hover { text-decoration: underline; }
+
+@media (max-width: 900px) {
+  .pricelists-grid { grid-template-columns: 1fr; }
+  .pricelists-container { padding: 40px 24px; }
+}
+
+@media (min-width: 600px) and (max-width: 900px) {
+  .pricelists-grid { grid-template-columns: 1fr 1fr; }
+}
